@@ -1,0 +1,19 @@
+Assignment: Implement a Secure Email Authentication Gateway with SPF, DKIM, and DMARC
+
+Implemented:
+- Flask web interface to parse raw email headers.
+- SPF, DKIM, and DMARC reported-result summary.
+- DNS TXT record inspection for SPF, DKIM selector, and DMARC.
+- RSA DKIM key generation helper.
+- DNS configuration examples for SPF, DKIM, and staged DMARC policy.
+- Sample headers and automated tests.
+
+Run:
+  pip install -r requirements.txt
+  python -m app.main
+
+Test:
+  python -m pytest -q
+
+Limitation:
+Live SPF/DKIM/DMARC authentication requires an authorized domain, correct DNS records, and configured mail infrastructure. This project does not claim live deployment by itself.

@@ -1,0 +1,4 @@
+From: CEO <ceo@example.com>
+To: employee@example.net
+Subject: Urgent payment request
+Authentication-Results: mx.example.net; spf=fail smtp.mailfrom=attacker.invalid; dkim=fail header.d=attacker.invalid; dmarc=fail header.from=example.com

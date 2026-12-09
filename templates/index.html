@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secure Email Authentication Gateway</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main><header><h1>Secure Email Authentication Gateway</h1><p>SPF · DKIM · DMARC inspection dashboard</p></header>
+<section><h2>Analyze raw email headers</h2><form method="post" action="/analyze">
+<textarea name="headers" rows="12" placeholder="Paste raw email headers here..." required>{{ raw or "" }}</textarea><button>Analyze headers</button></form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if result %}<h3>Authentication summary</h3><p><b>Overall:</b> <span class="{{ 'pass' if result.overall == 'PASS' else 'warn' }}">{{ result.overall }}</span></p>
+<p><b>From:</b> {{ result.from }}</p><p><b>Subject:</b> {{ result.subject }}</p>
+<div class="grid">{% for name,status in result.results.items() %}<article><h3>{{ name|upper }}</h3><strong>{{ status|upper }}</strong></article>{% endfor %}</div>
+<h3>Authentication evidence</h3>{% if result.evidence %}<ul>{% for item in result.evidence %}<li><code>{{ item }}</code></li>{% endfor %}</ul>{% else %}<p>No Authentication-Results or Received-SPF evidence found.</p>{% endif %}
+<p class="note">{{ result.note }}</p>{% endif %}</section>
+<section><h2>Inspect published DNS records</h2><form method="post" action="/dns-check"><label>Domain <input name="domain" placeholder="example.com" required></label><label>DKIM selector <input name="selector" value="default" required></label><button>Check DNS records</button></form>
+{% if dns_error %}<p class="error">{{ dns_error }}</p>{% endif %}
+{% if dns_result %}<h3>DNS results for {{ dns_result.domain }}</h3>{% for key in ['spf','dkim','dmarc'] %}<h4>{{ key|upper }}</h4>{% if dns_result[key] %}<ul>{% for record in dns_result[key] %}<li><code>{{ record }}</code></li>{% endfor %}</ul>{% else %}<p class="warn">No matching TXT record found.</p>{% endif %}{% endfor %}<p class="note">DNS presence checks do not prove that a message passed authentication or that alignment is correct.</p>{% endif %}</section>
+<footer>Educational lab · Use only domains and mail systems you are authorized to administer.</footer></main></body></html>
